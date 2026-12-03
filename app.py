@@ -76,3 +76,52 @@ fig = px.line(
 )
 
 st.plotly_chart(fig, use_container_width=True)
+
+st.header("🏟️ Venue scoring")
+
+venue_scores = matches[["id", "venue"]].merge(
+    first_innings_scores,
+    left_on="id",
+    right_on="match_id",
+)
+
+venue_scores = (
+    venue_scores.dropna(subset=["venue"])
+    .groupby("venue", as_index=False)
+    .agg(
+        average_score=("first_innings_score", "mean"),
+        matches_played=("id", "count"),
+    )
+)
+
+max_matches = int(venue_scores["matches_played"].max())
+
+min_matches = st.slider(
+    "Minimum matches at a venue",
+    min_value=1,
+    max_value=max_matches,
+    value=min(5, max_matches),
+)
+
+eligible_venues = (
+    venue_scores[venue_scores["matches_played"] >= min_matches]
+    .nlargest(10, "average_score")
+    .sort_values("average_score")
+)
+
+fig = px.bar(
+    eligible_venues,
+    x="average_score",
+    y="venue",
+    orientation="h",
+    text="average_score",
+    hover_data=["matches_played"],
+    title="Venues with the highest average first-innings scores",
+    labels={
+        "average_score": "Average runs",
+        "venue": "Venue",
+        "matches_played": "Matches",
+    },
+)
+
+st.plotly_chart(fig, use_container_width=True)
