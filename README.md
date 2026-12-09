@@ -1,6 +1,6 @@
 # AscentLabs
 
-This repository contains four internship tasks. Each task has its own folder so its code, data, instructions, and dependencies stay together.
+This repository contains five internship tasks. Each task has its own folder so its code, data, instructions, and dependencies stay together.
 
 ## Tasks
 
@@ -8,7 +8,8 @@ This repository contains four internship tasks. Each task has its own folder so 
 - [Task 2: Iris flower species classifier](Task2/README.md) — train and evaluate a first machine learning classifier with scikit-learn.
 - [Task 3: Car Price Predictor](Task3/README.md) — explore used car listings and train a regression model to estimate prices.
 - [Task 4: Scam Message Detector](Task4/README.md) — classify SMS messages using text features and a Naive Bayes model.
+- [Task 5: Placement Predictor](Task5/README.md) — explore student profiles and train a classifier to estimate recorded placement outcomes.
 
 ## Run a task
 
-Open its folder and follow the README. Task 2 uses scikit-learn's built-in Iris data. Task 3 uses the CarDekho listings dataset; its README explains where to download it and where to save it. Task 4 fetches the UCI SMS Spam Collection when run; its README explains the dataset's limitations.
+Open its folder and follow the README. Task 2 uses scikit-learn's built-in Iris data. Task 3 uses the CarDekho listings dataset; its README explains where to download it and where to save it. Task 4 fetches the UCI SMS Spam Collection when run; its README explains the dataset's limitations. Task 5 downloads its CC0 sample CSV on first run; its README explains the feature mapping and limitations.
