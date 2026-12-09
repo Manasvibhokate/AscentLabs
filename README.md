@@ -5,8 +5,10 @@ This repository contains four internship tasks. Each task has its own folder so 
 ## Tasks
 
 - [Task 1: IPL Stats Explorer](Task1/README.md) — analyze IPL match wins and scoring patterns with Python, Pandas, Streamlit, and Plotly.
-- Task 2 — upcoming
+- [Task 2: Iris flower species classifier](Task2/README.md) — train and evaluate a first machine learning classifier with scikit-learn.
 - Task 3 — upcoming
 - Task 4 — upcoming
 
-To run Task 1, open the `Task1` folder and follow its README.
+## Run a task
+
+Open the task folder and follow its README. Task 2 uses scikit-learn's built-in Iris dataset and needs no separate data download.
