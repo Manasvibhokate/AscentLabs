@@ -1,29 +1,12 @@
-# IPL Stats Explorer
+# AscentLabs
 
-An interactive dashboard exploring IPL match wins and scoring patterns with Python, Pandas, Streamlit, and Plotly.
+This repository contains four internship tasks. Each task has its own folder so its code, data, instructions, and dependencies stay together.
 
-## What the dashboard shows
+## Tasks
 
-- Teams with the most match wins
-- Average first-innings scores by season
-- Venues with higher average first-innings scores
-- Interactive controls for team count and minimum matches per venue
+- [Task 1: IPL Stats Explorer](Task1/README.md) — analyze IPL match wins and scoring patterns with Python, Pandas, Streamlit, and Plotly.
+- Task 2 — upcoming
+- Task 3 — upcoming
+- Task 4 — upcoming
 
-## Dataset
-
-The dataset includes 756 matches across 12 seasons, from 2008 to 2019. It contains match-level data (`matches.csv`) and ball-by-ball data (`deliveries.csv`).
-
-Source: [Add the dataset page title and link here]
-
-## Findings
-
-- Mumbai Indians have the most wins in this dataset, with 109.
-- The average first-innings score peaks around 180 runs in 2018.
-- Venue averages depend on how many matches were played at each ground; use the dashboard slider when comparing them.
-
-## Run the dashboard
-
-From the project folder, install the packages:
-
-```bash
-python -m pip install -r requirements.txt
+To run Task 1, open the `Task1` folder and follow its README.
