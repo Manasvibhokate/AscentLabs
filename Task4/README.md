@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python scam_message_detector.py
 ```
 
-The script fetches the dataset from UCI when it runs, so an internet connection is needed the first time. The dataset contains 5,574 labeled SMS messages. UCI provides it under a CC BY 4.0 license; please include attribution if you reuse or share the dataset. Source: [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection). Citation: Almeida & Hidalgo (2011), DOI [10.24432/C5CC84](https://doi.org/10.24432/C5CC84).
+The UCI dataset is included at `data/sms_spam_collection.tsv` and contains 5,574 labeled SMS messages. UCI provides it under a CC BY 4.0 license; please include attribution if you reuse or share the dataset. Source: [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection). Citation: Almeida & Hidalgo (2011), DOI [10.24432/C5CC84](https://doi.org/10.24432/C5CC84).
 
 ## What to explore
 
