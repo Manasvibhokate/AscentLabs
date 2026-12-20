@@ -1,6 +1,6 @@
 # Optional Bonus: Chat with Your Data
 
-Ask questions in plain English about the IPL dataset already used by Task 1. This small Streamlit app sends a compact set of computed summaries to the OpenAI API and shows the model's answer in a chat window.
+Ask questions in plain English about the IPL dataset already used by Task 1. The Streamlit app uses the OpenAI API when configured and available; otherwise it answers common wins, season, scoring, and venue questions directly from local summaries.
 
 ## What it can answer
 
@@ -18,10 +18,10 @@ The included IPL data covers **2008–2019**. It does not include 2023, so a que
 ## Before you start
 
 - Python 3.10 or newer
-- An OpenAI API account and API key. API requests may incur charges depending on your account and current pricing. Check the [official API pricing page](https://platform.openai.com/pricing).
+- An OpenAI API key is optional. API requests may incur charges depending on your account and current pricing. Check the [official API pricing page](https://platform.openai.com/pricing).
 - The complete repository layout, including `Task1/data/matches.csv` and `Task1/data/deliveries.csv`
 
-The app sends the question, chat history, and grouped totals/averages to the API. It does **not** send the raw CSV rows. Do not enter private or sensitive information in the chat.
+When the API is available, the app sends the question, chat history, and grouped totals/averages to the API. It does **not** send the raw CSV rows. If the key is missing or an API request fails, the app switches to local answers from the same summaries. Do not enter private or sensitive information in the chat.
 
 ## Run it
 
@@ -31,7 +31,7 @@ Open a terminal in this `BonusTask` folder and install the dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Set your API key as an environment variable. Never paste it into `app.py` or commit it to GitHub.
+Optional: set your API key as an environment variable to enable AI-generated responses. Never paste it into `app.py` or commit it to GitHub. Without a key, the app still works in local data mode.
 
 **Windows PowerShell:**
 
