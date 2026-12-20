@@ -1,9 +1,13 @@
 from pathlib import Path
 import os
+import re
 
 import pandas as pd
 import streamlit as st
-from openai import OpenAI
+try:
+    from openai import OpenAI
+except ImportError:
+    OpenAI = None
 
 st.set_page_config(page_title="Chat with IPL Data", page_icon="🏏")
 st.title("🏏 Chat with Your IPL Data")
@@ -125,21 +129,67 @@ Venue summaries (20 venues with the most recorded matches):
 """
 
 
+def answer_from_data(question: str) -> str:
+    """Answer common IPL questions directly from the prepared summaries."""
+    text = question.casefold()
+    year_match = re.search(r"\b20\d{2}\b", text)
+    year = int(year_match.group()) if year_match else None
+
+    if any(word in text for word in ("win", "won", "victor", "champion")):
+        if year is not None:
+            season_rows = wins_by_season[wins_by_season["season"] == year]
+            if season_rows.empty:
+                return f"The dataset has no match-win summary for {year}. It covers {seasons[0]}–{seasons[-1]}."
+            most_wins = season_rows["wins"].max()
+            teams = season_rows.loc[season_rows["wins"] == most_wins, "winner"].tolist()
+            names = ", ".join(teams)
+            return f"In {year}, {names} had the most wins in the dataset, with {int(most_wins)}."
+
+        leader = overall_wins.iloc[0]
+        return f"Across {seasons[0]}–{seasons[-1]}, {leader['team']} had the most wins, with {int(leader['wins'])}."
+
+    if any(word in text for word in ("score", "scoring", "runs", "innings")):
+        if year is not None:
+            score = average_scores.get(year)
+            if score is None:
+                return f"The dataset has no scoring summary for {year}. It covers {seasons[0]}–{seasons[-1]}."
+            return f"The average first-innings score in {year} was {score:.1f} runs."
+
+        low_year, low_score = min(average_scores.items(), key=lambda item: item[1])
+        high_year, high_score = max(average_scores.items(), key=lambda item: item[1])
+        return (
+            f"Average first-innings scores ranged from {low_score:.1f} runs in {low_year} "
+            f"to {high_score:.1f} runs in {high_year}."
+        )
+
+    if any(word in text for word in ("venue", "ground", "stadium")):
+        top_venues = venue_summary.nlargest(3, "average_first_innings")
+        lines = [
+            f"{row.venue}: {row.average_first_innings:.1f} runs across {int(row.matches_played)} matches"
+            for row in top_venues.itertuples(index=False)
+        ]
+        return "Highest average first-innings scores among the 20 most-played venues:\n\n" + "\n".join(f"- {line}" for line in lines)
+
+    leader = overall_wins.iloc[0]
+    return (
+        "I can answer questions about team wins, wins by season, average first-innings scores, "
+        "and venue scoring. For example: “Which team had the most wins in 2019?” "
+        f"Across all included seasons, the wins leader was {leader['team']} ({int(leader['wins'])} wins)."
+    )
+
+
 st.subheader("Ask a question")
 st.write("For example: “Which team had the most wins in 2019?” or “How did average first-innings scores change by season?”")
 
 api_key = os.getenv("OPENAI_API_KEY")
-if not api_key:
-    st.info(
-        "To enable chat, set an OpenAI API key in the OPENAI_API_KEY environment "
-        "variable, then restart this app. The key is never saved in this project."
-    )
-    st.stop()
-
-client = OpenAI(api_key=api_key)
+if not api_key or OpenAI is None:
+    st.info("Local data mode is active. You can ask about wins, seasons, scores, and venues without an API key.")
+client = OpenAI(api_key=api_key) if api_key and OpenAI is not None else None
 model = os.getenv("OPENAI_MODEL", "gpt-6.1-sol")
 if "messages" not in st.session_state:
     st.session_state.messages = []
+if "api_unavailable" not in st.session_state:
+    st.session_state.api_unavailable = False
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
@@ -151,13 +201,13 @@ if question:
     with st.chat_message("user"):
         st.markdown(question)
 
-    # Send only the small aggregate context and chat text, not the source CSV files.
-    history = [
-        {"role": item["role"], "content": item["content"]}
-        for item in st.session_state.messages
-    ]
-    try:
-        with st.chat_message("assistant"):
+    answer = None
+    if client is not None and not st.session_state.api_unavailable:
+        history = [
+            {"role": item["role"], "content": item["content"]}
+            for item in st.session_state.messages
+        ]
+        try:
             with st.spinner("Checking the dataset summaries..."):
                 response = client.responses.create(
                     model=model,
@@ -166,13 +216,13 @@ if question:
                     max_output_tokens=350,
                 )
                 answer = response.output_text
-                st.markdown(answer)
-        st.session_state.messages.append(
-            {"role": "assistant", "content": answer}
-        )
-    except Exception as error:
-        st.error(
-            "The request could not be completed. Check your API key, model name, "
-            "internet connection, and API account usage, then try again."
-        )
-        st.caption(str(error))
+        except Exception:
+            st.session_state.api_unavailable = True
+            st.info("The API is unavailable, so I’m answering from the local IPL summaries instead.")
+
+    if answer is None:
+        answer = answer_from_data(question)
+
+    with st.chat_message("assistant"):
+        st.markdown(answer)
+    st.session_state.messages.append({"role": "assistant", "content": answer})
