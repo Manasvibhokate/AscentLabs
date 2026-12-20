@@ -1,19 +1,32 @@
+from pathlib import Path
+
+import pandas as pd
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
-from ucimlrepo import fetch_ucirepo
 
 
 RANDOM_STATE = 42
+DATA_PATH = Path(__file__).resolve().parent / "data" / "sms_spam_collection.tsv"
 
 
 def load_messages():
-    """Fetch the labeled SMS messages from the UCI Machine Learning Repository."""
-    dataset = fetch_ucirepo(id=228)
-    messages = dataset.data.features.iloc[:, 0].astype(str)
-    labels = dataset.data.targets.iloc[:, 0].astype(str).str.strip().str.lower()
+    """Load the UCI SMS Spam Collection included with this project."""
+    if not DATA_PATH.exists():
+        raise FileNotFoundError(f"Dataset not found at {DATA_PATH}.")
+
+    data = pd.read_csv(
+        DATA_PATH,
+        sep="\t",
+        header=None,
+        names=["label", "message"],
+        quoting=3,
+        encoding="utf-8",
+    )
+    messages = data["message"].astype(str)
+    labels = data["label"].astype(str).str.strip().str.lower()
 
     # UCI uses 'ham' for legitimate messages and 'spam' for spam messages.
     unexpected = set(labels.unique()) - {"ham", "spam"}
