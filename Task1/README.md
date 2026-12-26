@@ -1,30 +1,26 @@
-# IPL Stats Explorer
+# Task 1: IPL Stats Explorer
 
-An interactive dashboard exploring IPL match wins and scoring patterns with Python, Pandas, Streamlit, and Plotly.
-
-## What the dashboard shows
-
-- Teams with the most match wins
-- Average first-innings scores by season
-- Venues with higher average first-innings scores
-- Interactive controls for team count and minimum matches per venue
+Explore wins, first-innings scoring by season, and high-scoring venues using the supplied IPL match kit.
 
 ## Dataset
 
-The dataset includes 756 matches across 12 seasons, from 2008 to 2019. It contains match-level data (`matches.csv`) and ball-by-ball data (`deliveries.csv`).
+The notebook and dashboard read `data/ipl_matches.csv` when available and otherwise load the [kit CSV from Google Drive](https://drive.google.com/file/d/1xsxgcX4o1APZwmUvzyehLrnxq5rtNox0/view). The older `matches.csv` and `deliveries.csv` remain in the repository for the bonus project.
+
+## Notebook
+
+[Open the executed Colab notebook](https://colab.research.google.com/github/Manasvibhokate/AscentLabs/blob/main/Task1/Task1_IPL_Stats_Explorer.ipynb)
+
+## Dashboard
+
+From the Task1 directory run
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
 ## Findings
 
-- Mumbai Indians have the most wins in this dataset, with 109.
-- The average first-innings score peaks around 180 runs in 2018.
-- Venue averages depend on how many matches were played at each ground; use the dashboard slider when comparing them.
+The kit contains 1,243 matches from 2008 to 2026. Mumbai Indians recorded 157 wins, the most in the kit. Nine matches had no recorded winner.
 
-## Run the dashboard
-
-From the repository root, run:
-
-```bash
-cd Task1
-python -m pip install -r requirements.txt
-streamlit run app.py
-```
+Average first-innings scoring rose from 161.0 runs in 2008 to 193.0 in 2026, with a dip from 169.5 in 2020 to 159.3 in 2021. Among venues with at least 10 matches, Himachal Pradesh Cricket Association Stadium, Dharamsala led with 191.2 runs across 19 matches. Averages do not account for team strength or match conditions.
